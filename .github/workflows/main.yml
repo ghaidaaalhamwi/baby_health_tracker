@@ -1,0 +1,25 @@
+name: CI Pipeline
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_sqlite # فقط sqlite
+
+      - name: Install Dependencies
+        run: composer install --prefer-dist
+
+      - name: Run Tests
+        run: |
+          chmod +x vendor/bin/phpunit
+          ./vendor/bin/phpunit tests/
+      - name: GitLeaks Scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

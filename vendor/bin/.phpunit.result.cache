@@ -1,0 +1,1 @@
+{"version":1,"defects":{"DatabaseTest::testInsertBabyToDatabase":4},"times":{"DatabaseTest::testInsertBabyToDatabase":0.338,"BabyAgeTest::testCalculateAgeInMonths":0.001,"DatabaseTest::testInsertChildToChildrenTable":0.02}}
